@@ -8,6 +8,9 @@ Input : data/raw/fda_ai_devices_2026-06-29.csv
         data/raw/fda_ai_output_labels_v1.3.0.csv
         What each device produces (output labels of the same release, one row
         per device and label; a device can have several labels).
+        data/raw/clinicaltrials_ai_<date>.csv and data/raw/pubmed_ai_counts_<date>.csv
+        AI clinical trials and AI publication counts, downloaded by
+        scripts/fetch_q3_data.py (section "From papers to patients").
 
 Output: data/chart-data.js  (window.CHART_DATA = {...}, loaded by js/charts.js)
 
@@ -277,6 +280,121 @@ def ridgeline(df):
     return {"grid": grid, "rows": rows}
 
 
+# ---------- Section 3: from papers to patients (Q3) ----------
+# Raw files written by scripts/fetch_q3_data.py; the most recent snapshot is used.
+
+def latest(pattern):
+    files = sorted((ROOT / "data" / "raw").glob(pattern))
+    return files[-1] if files else None
+
+
+def load_trials():
+    t = pd.read_csv(latest("clinicaltrials_ai_*.csv"))
+    t["year"] = pd.to_datetime(t["start_date"], errors="coerce", format="mixed").dt.year
+    design = t["allocation"].map({"RANDOMIZED": "Randomized", "NON_RANDOMIZED": "Non-randomized"})
+    t["design"] = design.where(t["study_type"] == "INTERVENTIONAL")
+    t.loc[t["study_type"] == "OBSERVATIONAL", "design"] = "Observational"
+    return t
+
+
+def growth(df, trials, pubmed):
+    """Indexed line chart: publications, trials started and FDA authorizations per year."""
+    years = list(range(2016, LAST_FULL_YEAR + 1))
+    papers = pubmed[pubmed["topic"] == "All"].set_index("year")["count"]
+    started = trials["year"].value_counts()
+    fda = df["year"].value_counts()
+    series = []
+    for key, counts in [("Publications", papers), ("Clinical trials", started), ("FDA authorizations", fda)]:
+        values = [int(counts.get(y, 0)) for y in years]
+        series.append({"key": key, "values": values, "index": [round(v / values[0], 2) for v in values]})
+    return {"years": years, "series": series}
+
+
+def papers_per_device(df, pubmed):
+    """Line chart: AI publications per authorized AI device, by specialty.
+
+    Both counts are cumulated from 2016, because a single year of neurology
+    has too few devices (5 to 20) for a stable ratio.
+    """
+    start, years = 2016, list(range(2018, LAST_FULL_YEAR + 1))
+    series = []
+    for g in MAIN_GROUPS:
+        papers = pubmed[pubmed["topic"] == g].set_index("year")["count"]
+        devices = df[df["group"] == g]["year"].value_counts()
+        rows = []
+        for y in years:
+            p = int(sum(papers.get(k, 0) for k in range(start, y + 1)))
+            d = int(sum(devices.get(k, 0) for k in range(start, y + 1)))
+            rows.append({"papers": p, "devices": d, "ratio": round(p / d, 1)})
+        series.append({"group": g, "rows": rows})
+    return {"years": years, "series": series}
+
+
+TRIAL_STATUS = {
+    "COMPLETED": "Completed", "UNKNOWN": "Unknown",
+    "TERMINATED": "Stopped", "WITHDRAWN": "Stopped", "SUSPENDED": "Stopped",
+}
+
+
+def trial_status(trials):
+    """100% stacked bars: what became of the AI trials started each year."""
+    years = list(range(2016, LAST_FULL_YEAR + 1))
+    keys = ["Completed", "Ongoing", "Stopped", "Unknown"]
+    t = trials[trials["year"].isin(years)].copy()
+    t["outcome"] = t["status"].map(TRIAL_STATUS).fillna("Ongoing")
+    table = t.groupby(["year", "outcome"]).size()
+    rows = [{"year": y, **{k: int(table.get((y, k), 0)) for k in keys}} for y in years]
+    for r in rows:
+        r["total"] = sum(r[k] for k in keys)
+    return {"keys": keys, "rows": rows}
+
+
+DESIGNS = ["Observational", "Non-randomized", "Randomized"]
+
+
+def enrollment(trials):
+    """Box plot and jitter: participants actually enrolled, by study design."""
+    t = trials[(trials["enrollment_type"] == "ACTUAL") & (trials["enrollment"] >= 1)
+               & trials["design"].isin(DESIGNS)]
+    return {
+        "keys": DESIGNS,
+        "points": [[int(r.enrollment), DESIGNS.index(r.design)] for r in t.itertuples()],
+    }
+
+
+def median_ci(trials, resamples=2000, seed=7):
+    """Median planned or actual size of randomized trials per start year, with a bootstrap 95% CI."""
+    import numpy as np
+    rng = np.random.default_rng(seed)
+    t = trials[(trials["design"] == "Randomized") & (trials["enrollment"] >= 1)]
+    rows = []
+    for y in range(2018, LAST_FULL_YEAR + 1):
+        v = t.loc[t["year"] == y, "enrollment"].to_numpy()
+        medians = np.median(rng.choice(v, size=(resamples, v.size), replace=True), axis=1)
+        low, high = np.percentile(medians, [2.5, 97.5])
+        rows.append({"year": y, "n": int(v.size), "median": float(np.median(v)),
+                     "low": float(low), "high": float(high)})
+    return rows
+
+
+def research(df):
+    trials_file, pubmed_file = latest("clinicaltrials_ai_*.csv"), latest("pubmed_ai_counts_*.csv")
+    if not trials_file or not pubmed_file:
+        print("Q3 raw data missing: run python scripts/fetch_q3_data.py first")
+        return None
+    trials = load_trials()
+    pubmed = pd.read_csv(pubmed_file)
+    return {
+        "snapshot": trials_file.stem.rsplit("_", 1)[-1],
+        "trialCount": int(len(trials)),
+        "growth": growth(df, trials, pubmed),
+        "papersPerDevice": papers_per_device(df, pubmed),
+        "trialStatus": trial_status(trials),
+        "enrollment": enrollment(trials),
+        "medianCI": median_ci(trials),
+    }
+
+
 def summary(df):
     total = len(df)
     return {
@@ -305,6 +423,7 @@ def main():
         "companies": companies(df),
         "pathwayDates": pathway_dates(df),
         "ridgeline": ridgeline(df),
+        "research": research(df),
     }
     js = "// Generated by scripts/prepare_data.py - do not edit by hand.\n"
     js += "window.CHART_DATA = " + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n"

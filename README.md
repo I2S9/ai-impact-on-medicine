@@ -60,6 +60,8 @@ The website compares the 1,524 AI-enabled medical devices on the FDA list across
 | **Behind the hype** | Key figures, definition of the FDA and sources |
 | **Our questions** | Main question and the four supporting questions |
 | **Comparing where AI is authorized** | Six interactive charts (see below) |
+| **When AI arrived, and how it is spread** | Five time and distribution charts |
+| **From papers to patients** | Five charts comparing research, clinical trials and authorizations (Q3) |
 | **Who we are telling this story to** | Intended audience |
 | **Data at hand** | Datasets and known limits |
 
@@ -77,6 +79,16 @@ Every chart is drawn with D3.js, animates when it scrolls into view, shows a too
 | A decade of AI, specialty by specialty | Heatmap | Authorizations by specialty and year, 2016 to 2026 | Q1, Q2 |
 | Almost every device takes the shortest route | 100% stacked bar chart | Share of the 510(k), De Novo and PMA pathways by specialty | Q3 |
 | Out of 100 AI devices, 76 are in radiology | Waffle chart | Distribution of 100 devices across specialties | Q2 |
+| Radiology took off first and never slowed down | Line chart | Cumulative authorizations per group, quarter by quarter | Q1, Q2 |
+| AI mostly outlines and measures; it rarely gives a diagnosis | Small multiple line charts | What devices produce, year by year | Q1 |
+| Most companies have a single AI device; a few giants have dozens | Box plot and jitter | AI devices per company, by specialty group | Q2 |
+| The most demanding pathway belongs to the past | Jitter and box plot | Decision dates within each regulatory pathway | Q3 |
+| Each specialty has its own wave | Ridgeline (extra) | Distribution of decision dates per specialty | Q1, Q2 |
+| Trials and authorizations grow more than twice as fast as research | Indexed line chart (log scale) | Publications, trials and authorizations per year, 2016 = ×1 | Q1, Q3 |
+| Neurology publishes 313 AI papers for every authorized device | Line chart | Cumulative publications per authorized device, by specialty | Q3 |
+| One AI trial in three goes silent | 100% stacked bar chart | Status of AI trials by start year | Q3 |
+| A typical AI trial tests its tool on about a hundred people | Box plot and jitter | Participants enrolled, by trial design | Q3 |
+| More trials, less uncertainty | Dot and confidence-interval chart | Median size of randomized trials per year, with bootstrap 95% intervals | Q3 |
 
 ## Data
 
@@ -84,8 +96,8 @@ Every chart is drawn with D3.js, animates when it scrolls into view, shows a too
 | --- | --- | :---: |
 | [FDA: AI-Enabled Medical Devices list](https://www.fda.gov/medical-devices/software-medical-device-samd/artificial-intelligence-enabled-medical-devices) | 1,524 devices with decision date, specialty, company and clearance pathway (snapshot of 29 June 2026) | Q1, Q2 |
 | [openFDA: 510(k) API](https://open.fda.gov/apis/device/510k) | Applicant country and city, joined by submission number | Q1, Q2 |
-| [ClinicalTrials.gov: API v2](https://clinicaltrials.gov/data-api/api) | AI and machine-learning trials by year, phase, condition and country | Q3 |
-| [PubMed: E-utilities](https://www.ncbi.nlm.nih.gov/books/NBK25501/) | Number of “AI + specialty” publications per year | Q3 |
+| [ClinicalTrials.gov: API v2](https://clinicaltrials.gov/data-api/api) | 7,001 AI, machine-learning and deep-learning trials with start date, status, design and enrollment (downloaded 30 November 2026) | Q3 |
+| [PubMed: E-utilities](https://www.ncbi.nlm.nih.gov/books/NBK25501/) | Number of publications under the MeSH term “Artificial Intelligence” per year, overall and for three specialties | Q3 |
 | [openFDA: device recalls and MAUDE](https://open.fda.gov/apis/device) | Recalls and adverse-event reports for AI devices | Q4 |
 | [AI Incident Database](https://incidentdatabase.ai) | Documented AI failures, filterable for healthcare | Q4 |
 
@@ -118,12 +130,16 @@ ai-impact-on-medicine/
 ├── index.html                  Single page of the website
 ├── css/style.css               Styles (Montserrat, sky-blue palette, responsive layout)
 ├── js/main.js                  Mobile menu, scroll animations and animated key figures
-├── js/charts.js                The six D3 charts (animations, tooltips, data tables)
+├── js/charts.js                D3 charts of the first two chart sections (animations, tooltips, data tables)
+├── js/research.js              D3 charts of the "From papers to patients" section
 ├── js/hero3d.js                three.js sphere of the homepage
 ├── assets/polygon-logo.svg     Animated Polygon logo
-├── scripts/prepare_data.py     Turns the raw FDA list into the chart data
+├── scripts/fetch_q3_data.py    Downloads the ClinicalTrials.gov and PubMed data
+├── scripts/prepare_data.py     Turns the raw data into the chart data
 └── data/
     ├── raw/fda_ai_devices_2026-06-29.csv   Raw FDA list (1,524 devices)
+    ├── raw/clinicaltrials_ai_<date>.csv    AI clinical trials (ClinicalTrials.gov)
+    ├── raw/pubmed_ai_counts_<date>.csv     AI publications per year (PubMed)
     └── chart-data.js                      Chart data generated by the Python script
 ```
 
@@ -137,10 +153,11 @@ python -m http.server 8000
 
 then go to <http://localhost:8000>.
 
-To regenerate the chart data from the raw FDA list:
+To regenerate the chart data from the raw files:
 
 ```sh
 pip install pandas
+python scripts/fetch_q3_data.py   # optional: download a new ClinicalTrials.gov and PubMed snapshot
 python scripts/prepare_data.py
 ```
 

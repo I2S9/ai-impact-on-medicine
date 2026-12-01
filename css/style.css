@@ -1251,3 +1251,25 @@ a {
     transition: none;
   }
 }
+
+/* From papers to patients: confidence intervals and dark inside labels */
+.ci-line {
+  stroke: var(--blue);
+  stroke-width: 4;
+  stroke-linecap: round;
+  opacity: 0.45;
+}
+
+.ci-dot {
+  fill: var(--blue);
+  stroke: var(--white);
+  stroke-width: 2;
+}
+
+.ci:hover .ci-line {
+  opacity: 0.8;
+}
+
+.value-label-dark {
+  fill: var(--navy);
+}

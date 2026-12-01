@@ -1191,4 +1191,13 @@
   register("chart-heatmap", drawHeatmap);
   register("chart-pathway", drawPathway);
   register("chart-waffle", drawWaffle);
+
+  // Shared helpers, used by js/research.js
+  window.CHART_KIT = {
+    EASE: EASE, fmt: fmt, pct: pct, MONTHS: MONTHS,
+    GROUP_COLORS: GROUP_COLORS, LINE_COLORS: LINE_COLORS,
+    showTooltip: showTooltip, hideTooltip: hideTooltip, tip: tip, escapeHtml: escapeHtml,
+    roundedBar: roundedBar, addTable: addTable, legend: legend, register: register,
+    spreadLabels: spreadLabels, drawPath: drawPath, boxStats: boxStats, drawBox: drawBox, seeded: seeded
+  };
 })();

@@ -13,6 +13,7 @@
   <script src="data/chart-data.js?v=2026-11-26v" defer></script>
   <script src="js/main.js?v=2026-11-26v" defer></script>
   <script src="js/charts.js?v=2026-11-26v" defer></script>
+  <script src="js/research.js?v=2026-11-30a" defer></script>
   <script src="js/hero3d.js?v=2026-11-26v" defer></script>
 </head>
 <body>
@@ -57,6 +58,7 @@
           <li><a href="#questions">Questions</a></li>
           <li><a href="#charts">Charts</a></li>
           <li><a href="#trends">Trends</a></li>
+          <li><a href="#research">Research</a></li>
           <li><a href="#audience">Audience</a></li>
           <li><a href="#data">Data</a></li>
         </ul>
@@ -358,6 +360,92 @@
           </div>
           <div class="chart" id="chart-ridgeline" role="img" aria-label="Ridgeline plot of decision dates for eight specialty groups, ordered by median date from hematology in 2020 to gastro-urology in 2024."></div>
           <figcaption>Smoothed distributions (kernel density, bandwidth of about six months), ordered by median date. Source: FDA AI-Enabled Medical Devices list (June 2026).</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="research" class="section charts-section">
+      <div class="container">
+        <header class="section-header">
+          <h2 class="reveal">From papers to patients</h2>
+          <p class="section-subtitle reveal">AI research, clinical trials and FDA authorizations compared over time</p>
+          <p class="lead reveal">
+            An authorized device is the last step of a long chain: research is published, tools are tested in
+            clinical trials, and only then does the FDA decide. Following this chain over time shows how much of
+            the research reaches patients, and how solid and how uncertain the evidence behind it is.
+          </p>
+        </header>
+
+        <!-- Time 1: indexed line chart -->
+        <figure class="chart-block reveal" id="fig-growth">
+          <div class="chart-text">
+            <h3>Trials and authorizations grow more than twice as fast as research</h3>
+            <p>
+              Each line is divided by its 2016 value, so that the three can share one scale. AI publications were
+              multiplied by 8 between 2016 and 2025, while AI clinical trials and FDA authorizations grew about
+              19 times. Hover over the chart to read the yearly counts.
+            </p>
+          </div>
+          <div class="chart" id="chart-growth" role="img" aria-label="Line chart on a log scale of AI publications, AI clinical trials started and FDA authorizations per year from 2016 to 2025, indexed to 2016: publications times 8, trials times 19.5, authorizations times 18.5."></div>
+          <figcaption>Log scale, 2016 = ×1. Publications: PubMed articles indexed under the MeSH term “Artificial Intelligence”; the dip in 2023 and recent years may reflect indexing delays. Trials: ClinicalTrials.gov studies mentioning AI, machine learning or deep learning, by start year. Sources: PubMed, ClinicalTrials.gov (downloaded 30 November 2026), FDA AI-Enabled Medical Devices list (June 2026).</figcaption>
+        </figure>
+
+        <!-- Time 2: line chart of a ratio -->
+        <figure class="chart-block reveal" id="fig-papers-per-device">
+          <div class="chart-text">
+            <h3>Neurology publishes 313 AI papers for every authorized device</h3>
+            <p>
+              Counting from 2016, radiology needs about 46 AI publications for each device that reaches the market,
+              down from 65 in 2018. Cardiovascular research produces 115 papers per device and neurology 313:
+              much of the research in these fields does not turn into authorized products.
+            </p>
+          </div>
+          <div class="chart" id="chart-papers-per-device" role="img" aria-label="Line chart of cumulative AI publications per authorized AI device since 2016, from 2018 to 2025: radiology 46, cardiovascular 115, neurology 313."></div>
+          <figcaption>Publications and devices are both cumulated from 2016. Specialties are matched through MeSH terms (Radiology or Diagnostic Imaging, Cardiovascular Diseases, Nervous System Diseases), so the match is approximate. Sources: PubMed, FDA AI-Enabled Medical Devices list (June 2026).</figcaption>
+        </figure>
+
+        <!-- Time + composition: what became of the trials -->
+        <figure class="chart-block reveal" id="fig-trial-status">
+          <div class="chart-text">
+            <h3>One AI trial in three goes silent</h3>
+            <p>
+              Of the AI trials that started between 2019 and 2022, 36% now have an “unknown” status: their
+              registry entry has not been updated for more than two years, so nobody knows whether they finished.
+              Only 3% were officially stopped or withdrawn.
+            </p>
+          </div>
+          <div class="chart-legend" id="legend-trial-status"></div>
+          <div class="chart" id="chart-trial-status" role="img" aria-label="100% stacked bar chart of the status of AI clinical trials by start year, 2016 to 2025: completed, ongoing, stopped and unknown. The unknown share reaches about a third for trials started between 2019 and 2022."></div>
+          <figcaption>Status as reported in the registry on 30 November 2026. “Ongoing” groups recruiting, active and not-yet-recruiting trials; “Stopped” groups terminated, withdrawn and suspended trials. Source: ClinicalTrials.gov API v2.</figcaption>
+        </figure>
+
+        <!-- Distribution: participants per trial -->
+        <figure class="chart-block reveal" id="fig-enrollment">
+          <div class="chart-text">
+            <h3>A typical AI trial tests its tool on about a hundred people</h3>
+            <p>
+              Each dot is one closed trial, placed by the number of participants it actually enrolled. Half of the
+              randomized trials, the strongest kind of evidence, included fewer than 120 people; observational
+              studies, which often reuse existing patient records, are larger, with a median of 300.
+            </p>
+          </div>
+          <div class="chart" id="chart-enrollment" role="img" aria-label="Box plots with jittered dots of participants enrolled in AI clinical trials, on a log scale, by design: observational median 300, non-randomized median 115, randomized median 120."></div>
+          <figcaption>Log scale. Only trials that report their actual enrollment (2,112 trials). Vertical position inside each row is random, to avoid overlaps. Source: ClinicalTrials.gov API v2.</figcaption>
+        </figure>
+
+        <!-- Uncertainty: medians with confidence intervals -->
+        <figure class="chart-block reveal" id="fig-median-ci">
+          <div class="chart-text">
+            <h3>More trials, less uncertainty: randomized AI trials enrol about 150 people</h3>
+            <p>
+              The dot is the median size of the randomized AI trials started each year, and the bar its 95%
+              confidence interval. In 2018, with only 24 trials, the median could be anywhere between 60 and 219
+              participants; in 2025, with 370 trials, it lies between 120 and 172. The estimates do not show
+              trials getting larger.
+            </p>
+          </div>
+          <div class="chart" id="chart-median-ci" role="img" aria-label="Dot and interval chart of the median number of participants in randomized AI trials by start year, 2018 to 2025, with 95% bootstrap confidence intervals that narrow as the number of trials grows."></div>
+          <figcaption>Intervals from 2,000 bootstrap resamples. Planned enrollment is used for trials that are still running, so recent years may change. Source: ClinicalTrials.gov API v2.</figcaption>
         </figure>
       </div>
     </section>
