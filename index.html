@@ -480,49 +480,56 @@
         <div class="table-wrap reveal">
           <table class="data-table">
             <thead>
-              <tr><th scope="col">Dataset</th><th scope="col">What it contributes</th><th scope="col">Questions</th></tr>
+              <tr><th scope="col">Dataset</th><th scope="col">What it contributes</th><th scope="col">Questions</th><th scope="col">Status</th></tr>
             </thead>
             <tbody>
               <tr>
                 <td data-label="Dataset"><a href="https://www.fda.gov/medical-devices/software-medical-device-samd/artificial-intelligence-enabled-medical-devices">FDA: AI-Enabled Medical Devices list</a></td>
-                <td data-label="What it contributes">1,524 devices with decision date, specialty, company and clearance pathway (used in the charts above, via the <a href="https://github.com/wang177777/fda-ai-clinical-function-annotations">Wang et al. 2026 release</a>)</td>
+                <td data-label="What it contributes">1,524 devices with decision date, specialty, company, clearance pathway and what each device produces (snapshot of 29 June 2026, via the <a href="https://github.com/wang177777/fda-ai-clinical-function-annotations">Wang et al. 2026 release</a>)</td>
                 <td data-label="Questions"><span class="tag">Q1</span> <span class="tag">Q2</span></td>
+                <td data-label="Status"><span class="status status-used">Used</span></td>
               </tr>
               <tr>
                 <td data-label="Dataset"><a href="https://open.fda.gov/apis/device/510k">openFDA: 510(k) API</a></td>
                 <td data-label="What it contributes">Applicant country and city, joined by submission number</td>
                 <td data-label="Questions"><span class="tag">Q1</span> <span class="tag">Q2</span></td>
+                <td data-label="Status"><span class="status status-planned">Planned</span></td>
               </tr>
               <tr>
                 <td data-label="Dataset"><a href="https://clinicaltrials.gov/data-api/api">ClinicalTrials.gov: API v2</a></td>
-                <td data-label="What it contributes">AI and machine-learning trials by year, phase, condition and country</td>
+                <td data-label="What it contributes">7,001 AI, machine-learning and deep-learning trials with start date, status, design and enrollment (downloaded 30 November 2026)</td>
                 <td data-label="Questions"><span class="tag">Q3</span></td>
+                <td data-label="Status"><span class="status status-used">Used</span></td>
               </tr>
               <tr>
                 <td data-label="Dataset"><a href="https://www.ncbi.nlm.nih.gov/books/NBK25501/">PubMed: E-utilities</a></td>
-                <td data-label="What it contributes">Number of “AI + specialty” publications per year</td>
+                <td data-label="What it contributes">Publications per year under the MeSH term “Artificial Intelligence”, overall and for three specialties (downloaded 30 November 2026)</td>
                 <td data-label="Questions"><span class="tag">Q3</span></td>
+                <td data-label="Status"><span class="status status-used">Used</span></td>
               </tr>
               <tr>
                 <td data-label="Dataset"><a href="https://open.fda.gov/apis/device">openFDA: device recalls &amp; MAUDE</a></td>
                 <td data-label="What it contributes">Recalls and adverse-event reports for AI devices</td>
                 <td data-label="Questions"><span class="tag">Q4</span></td>
+                <td data-label="Status"><span class="status status-planned">Planned</span></td>
               </tr>
               <tr>
                 <td data-label="Dataset"><a href="https://incidentdatabase.ai">AI Incident Database</a></td>
                 <td data-label="What it contributes">Documented AI failures, filterable for healthcare</td>
                 <td data-label="Questions"><span class="tag">Q4</span></td>
+                <td data-label="Status"><span class="status status-planned">Planned</span></td>
               </tr>
             </tbody>
           </table>
         </div>
+        <p class="data-note reveal">“Used” sources feed the charts above. “Planned” sources will be added in the next steps, mainly to answer Q4.</p>
 
         <h3 class="subhead reveal">Known limits</h3>
         <div class="limits-grid">
           <div class="limit reveal"><h4>US-only list</h4><p>Updated retroactively, so yearly counts differ between sources.</p></div>
           <div class="limit reveal"><h4>No EU equivalent</h4><p>EUDAMED is still incomplete: Europe is shown as a documented gap.</p></div>
           <div class="limit reveal"><h4>Authorized ≠ used</h4><p>No data on real hospital use: we say “authorized”, not “adopted”.</p></div>
-          <div class="limit reveal"><h4>Under-reported failures</h4><p>MAUDE misses AI-specific errors: we cross-check recalls and incidents.</p></div>
+          <div class="limit reveal"><h4>Under-reported failures</h4><p>MAUDE misses AI-specific errors: we plan to cross-check it with recalls and incident reports.</p></div>
         </div>
       </div>
     </section>

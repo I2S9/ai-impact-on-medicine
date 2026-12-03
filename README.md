@@ -92,14 +92,18 @@ Every chart is drawn with D3.js, animates when it scrolls into view, shows a too
 
 ## Data
 
-| Dataset | What it contributes | Questions |
-| --- | --- | :---: |
-| [FDA: AI-Enabled Medical Devices list](https://www.fda.gov/medical-devices/software-medical-device-samd/artificial-intelligence-enabled-medical-devices) | 1,524 devices with decision date, specialty, company and clearance pathway (snapshot of 29 June 2026) | Q1, Q2 |
-| [openFDA: 510(k) API](https://open.fda.gov/apis/device/510k) | Applicant country and city, joined by submission number | Q1, Q2 |
-| [ClinicalTrials.gov: API v2](https://clinicaltrials.gov/data-api/api) | 7,001 AI, machine-learning and deep-learning trials with start date, status, design and enrollment (downloaded 30 November 2026) | Q3 |
-| [PubMed: E-utilities](https://www.ncbi.nlm.nih.gov/books/NBK25501/) | Number of publications under the MeSH term “Artificial Intelligence” per year, overall and for three specialties | Q3 |
-| [openFDA: device recalls and MAUDE](https://open.fda.gov/apis/device) | Recalls and adverse-event reports for AI devices | Q4 |
-| [AI Incident Database](https://incidentdatabase.ai) | Documented AI failures, filterable for healthcare | Q4 |
+| Dataset | What it contributes | Questions | Status |
+| --- | --- | :---: | :---: |
+| [FDA: AI-Enabled Medical Devices list](https://www.fda.gov/medical-devices/software-medical-device-samd/artificial-intelligence-enabled-medical-devices) | 1,524 devices with decision date, specialty, company and clearance pathway (snapshot of 29 June 2026) | Q1, Q2 | Used |
+| [openFDA: 510(k) API](https://open.fda.gov/apis/device/510k) | Applicant country and city, joined by submission number | Q1, Q2 | Planned |
+| [ClinicalTrials.gov: API v2](https://clinicaltrials.gov/data-api/api) | 7,001 AI, machine-learning and deep-learning trials with start date, status, design and enrollment (downloaded 30 November 2026) | Q3 | Used |
+| [PubMed: E-utilities](https://www.ncbi.nlm.nih.gov/books/NBK25501/) | Number of publications under the MeSH term “Artificial Intelligence” per year, overall and for three specialties | Q3 | Used |
+| [openFDA: device recalls and MAUDE](https://open.fda.gov/apis/device) | Recalls and adverse-event reports for AI devices | Q4 | Planned |
+| [AI Incident Database](https://incidentdatabase.ai) | Documented AI failures, filterable for healthcare | Q4 | Planned |
+
+<p align="justify">
+“Used” sources feed the charts. “Planned” sources are not downloaded yet; they will be added in the next steps, mainly to answer Q4.
+</p>
 
 <p align="justify">
 The FDA list used in the charts comes from the versioned release of Wang et al. (2026), <em>Clinical-function annotations for 1524 US artificial intelligence medical-device authorizations</em>, v1.3.0, licensed CC BY 4.0: <a href="https://github.com/wang177777/fda-ai-clinical-function-annotations">github.com/wang177777/fda-ai-clinical-function-annotations</a>.
@@ -111,7 +115,7 @@ The FDA list used in the charts comes from the versioned release of Wang et al. 
 - The June 2026 snapshot contains decisions up to 30 March 2026, so 2026 is a partial year.
 - Europe has no complete public equivalent yet, as EUDAMED is still incomplete.
 - An authorization does not tell us whether a device is actually used in hospitals.
-- MAUDE under-reports AI-specific failures, so we cross-check it with recalls and incident reports.
+- MAUDE under-reports AI-specific failures, so we plan to cross-check it with recalls and incident reports.
 
 ## Built with
 
