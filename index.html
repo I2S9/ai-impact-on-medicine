@@ -10,10 +10,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css?v=2026-11-26v">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js" defer></script>
-  <script src="data/chart-data.js?v=2026-11-26v" defer></script>
+  <script src="data/chart-data.js?v=2026-12-08a" defer></script>
   <script src="js/main.js?v=2026-11-26v" defer></script>
   <script src="js/charts.js?v=2026-11-26v" defer></script>
   <script src="js/research.js?v=2026-11-30a" defer></script>
+  <script src="js/origin.js?v=2026-12-08a" defer></script>
   <script src="js/hero3d.js?v=2026-11-26v" defer></script>
 </head>
 <body>
@@ -59,6 +60,7 @@
           <li><a href="#charts">Charts</a></li>
           <li><a href="#trends">Trends</a></li>
           <li><a href="#research">Research</a></li>
+          <li><a href="#origin">Origin</a></li>
           <li><a href="#audience">Audience</a></li>
           <li><a href="#data">Data</a></li>
         </ul>
@@ -450,6 +452,50 @@
       </div>
     </section>
 
+    <section id="origin" class="section charts-section">
+      <div class="container">
+        <header class="section-header">
+          <h2 class="reveal">Where the devices come from</h2>
+          <p class="section-subtitle reveal">The country of the companies that obtained an FDA authorization</p>
+          <p class="lead reveal">
+            Every device on the list was authorized by the same agency, the US Food and Drug Administration, but
+            not every device is American. Each FDA submission records the address of the company that filed it,
+            which tells us where the authorized AI comes from.
+          </p>
+        </header>
+
+        <!-- Ranking: devices per country -->
+        <figure class="chart-block reveal" id="fig-origin-countries">
+          <div class="chart-text">
+            <h3>More than half of the AI devices authorized by the FDA come from abroad</h3>
+            <p>
+              Companies based in the United States filed 713 of the 1,521 devices with a known address (47%). The
+              other 53% come from 34 countries, led by Israel, where Aidoc alone has 34 devices, then France, China,
+              South Korea and Japan. Hover over a bar to see the companies behind each country.
+            </p>
+          </div>
+          <div class="chart-legend" id="legend-origin-countries"></div>
+          <div class="chart" id="chart-origin-countries" role="img" aria-label="Horizontal bar chart of FDA-authorized AI devices by country of the applicant: United States 713, Israel 121, France 91, China 79, South Korea 74, Japan 59, Canada 57, United Kingdom 49, then smaller countries."></div>
+          <figcaption>Country of the applicant's address in the FDA submission, which can be a local subsidiary rather than the headquarters (GE HealthCare, for example, also files from France, China and Japan). 3 PMA devices have no address and are left out. Sources: openFDA 510(k) and PMA APIs (downloaded 8 December 2026), FDA AI-Enabled Medical Devices list (June 2026).</figcaption>
+        </figure>
+
+        <!-- Time + composition: region of the applicant by year -->
+        <figure class="chart-block reveal" id="fig-origin-years">
+          <div class="chart-text">
+            <h3>Until 2015 almost every AI device was American; in 2025, 58% came from abroad</h3>
+            <p>
+              Between 1995 and 2015, 40 of the 41 AI devices came from US companies. Since 2016, the rest of the
+              world has caught up: in 2025, European companies obtained 94 authorizations, 28% of the year's total,
+              and Asian companies 55.
+            </p>
+          </div>
+          <div class="chart-legend" id="legend-origin-years"></div>
+          <div class="chart" id="chart-origin-years" role="img" aria-label="100% stacked bar chart of FDA-authorized AI devices by region of the applicant and decision year, 2016 to 2026: the United States share falls from 61% in 2016 to 42% in 2025, while Europe rises to 28%."></div>
+          <figcaption>Europe includes the United Kingdom, Switzerland, Norway and Iceland; Asia excludes Israel, shown on its own; “Other” groups Canada, Australia, New Zealand, Turkey and offshore registrations (Cayman Islands, British Virgin Islands). 2026 covers decisions up to 30 March. Sources: openFDA 510(k) and PMA APIs, FDA AI-Enabled Medical Devices list (June 2026).</figcaption>
+        </figure>
+      </div>
+    </section>
+
     <section id="audience" class="section section-tint">
       <div class="container">
         <h2 class="reveal">Who we are telling this story to</h2>
@@ -491,9 +537,9 @@
               </tr>
               <tr>
                 <td data-label="Dataset"><a href="https://open.fda.gov/apis/device/510k">openFDA: 510(k) API</a></td>
-                <td data-label="What it contributes">Applicant country and city, joined by submission number</td>
+                <td data-label="What it contributes">Applicant country and city of each device, joined by submission number (510(k), De Novo and PMA, downloaded 8 December 2026)</td>
                 <td data-label="Questions"><span class="tag">Q1</span> <span class="tag">Q2</span></td>
-                <td data-label="Status"><span class="status status-planned">Planned</span></td>
+                <td data-label="Status"><span class="status status-used">Used</span></td>
               </tr>
               <tr>
                 <td data-label="Dataset"><a href="https://clinicaltrials.gov/data-api/api">ClinicalTrials.gov: API v2</a></td>
