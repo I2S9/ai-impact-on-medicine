@@ -1299,3 +1299,125 @@ a {
 .value-label-dark {
   fill: var(--navy);
 }
+
+/* World map (Equal Earth choropleth) */
+.chart-map svg {
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.chart-map svg:active {
+  cursor: grabbing;
+}
+
+.map-country {
+  stroke: var(--white);
+  stroke-width: 0.6;
+  vector-effect: non-scaling-stroke;
+}
+
+.map-country.is-hover {
+  stroke: var(--navy);
+  stroke-width: 1.5;
+}
+
+.map-borders {
+  fill: none;
+  stroke: var(--white);
+  stroke-width: 0.6;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+
+.map-dot-hit {
+  fill: transparent;
+}
+
+.map-dot-mark {
+  stroke: var(--white);
+  stroke-width: 2;
+}
+
+.map-dot:hover .map-dot-mark {
+  stroke: var(--navy);
+  stroke-width: 1.5;
+}
+
+.map-labels {
+  pointer-events: none;
+}
+
+.map-labels text {
+  font-size: 12px;
+  fill: var(--navy);
+  paint-order: stroke;
+  stroke: var(--white);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.map-label-name {
+  font-weight: 600;
+}
+
+.map-label-value {
+  font-weight: 700;
+}
+
+.map-leader {
+  stroke: var(--navy);
+  stroke-width: 1;
+}
+
+.map-zoom {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.map-zoom button {
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--white);
+  color: var(--navy);
+  font-family: inherit;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+
+.map-zoom button:hover,
+.map-zoom button:focus-visible {
+  border-color: var(--blue);
+  background: #f2f8fe;
+}
+
+.chart-legend-map {
+  align-items: center;
+  font-weight: 500;
+}
+
+.chart-legend-map .legend-title {
+  flex-basis: 100%;
+  font-weight: 700;
+}
+
+.swatch-square {
+  border-radius: 3px;
+}
+
+@media (max-width: 560px) {
+  .map-zoom {
+    position: static;
+    flex-direction: row;
+    justify-content: flex-end;
+    margin-top: 0.5rem;
+  }
+}
